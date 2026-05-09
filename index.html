@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Landing Page del Proyecto de Predicción TRM utilizando Machine Learning.">
+    <title>TRM Predictor | Machine Learning</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --text-main: #c9d1d9;
+            --accent-color: #58a6ff;
+            --accent-hover: #1f6feb;
+            --card-bg: #161b22;
+            --border-color: #30363d;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(180deg, rgba(13,17,23,1) 0%, rgba(22,27,34,1) 100%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            background: -webkit-linear-gradient(45deg, #58a6ff, #8957e5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-top: 1rem;
+            color: #8b949e;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        h2 {
+            color: var(--accent-color);
+            font-size: 2rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        ul {
+            font-size: 1.1rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #21262d;
+            color: #c9d1d9;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #1f2428;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: #8b949e;
+            font-size: 0.9rem;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>TRM Predictor</h1>
+        <p class="subtitle">Modelo de Machine Learning para la predicción de la Tasa Representativa del Mercado en Colombia.</p>
+        <div class="btn-container">
+            <!-- Asumiendo que Streamlit correrá en el puerto 8501 por defecto -->
+            <a href="http://localhost:8501" target="_blank" class="btn">Lanzar App (Streamlit)</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="proposito">
+            <h2>Propósito del Proyecto</h2>
+            <p>
+                Este proyecto busca analizar el comportamiento histórico de la Tasa Representativa del Mercado (TRM) y aplicar técnicas de Machine Learning para predecir su valor futuro. La TRM refleja el valor oficial de la tasa de cambio del dólar estadounidense (USD) respecto al peso colombiano (COP).
+            </p>
+        </section>
+
+        <section id="problema">
+            <h2>El Problema</h2>
+            <p>
+                La volatilidad en la tasa de cambio afecta profundamente a importadores, exportadores y a la economía general. Predecir con un nivel razonable de certeza el movimiento de la TRM permite a las empresas y ciudadanos tomar decisiones financieras informadas y mitigar riesgos asociados a fluctuaciones cambiarias.
+            </p>
+        </section>
+
+        <section id="objetivos">
+            <h2>Objetivos</h2>
+            <ul>
+                <li><strong>Análisis Exploratorio (EDA):</strong> Entender las tendencias, estacionalidad y distribución histórica de la TRM.</li>
+                <li><strong>Ingeniería de Datos:</strong> Aplicar un proceso ETL riguroso para limpiar y preparar los datos de series temporales.</li>
+                <li><strong>Modelado (Machine Learning):</strong> Construir y evaluar un modelo de <strong>Regresión Lineal</strong>.</li>
+                <li><strong>Despliegue:</strong> Proveer una interfaz interactiva a través de Streamlit para el usuario final.</li>
+            </ul>
+        </section>
+
+        <section id="diccionario-datos">
+            <h2>Diccionario de Datos</h2>
+            <p>El conjunto de datos original utilizado para el entrenamiento (`TRM.csv`) consta de las siguientes variables:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>VALOR</strong></td>
+                        <td>Numérico Continuo</td>
+                        <td>El valor de la Tasa Representativa del Mercado (TRM) en pesos colombianos (COP). Esta es nuestra variable objetivo (Target).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>VIGENCIADESDE</strong></td>
+                        <td>Fecha (Date)</td>
+                        <td>Fecha de inicio de vigencia de la tasa calculada.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>VIGENCIAHASTA</strong></td>
+                        <td>Fecha (Date)</td>
+                        <td>Fecha de fin de vigencia de la tasa calculada.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 1rem; font-size: 0.95rem; color: #8b949e;">* Durante el proceso ETL, se utiliza <code>VIGENCIADESDE</code> como el índice temporal para crear variables <i>Lag</i> (desfases) necesarias para la regresión.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 TRM ML Project | Metodología CRISP-ML</p>
+    </footer>
+
+</body>
+</html>
